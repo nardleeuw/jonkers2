@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html class="light" lang="nl">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Hoveniersbedrijf Jonkers - Vakmanschap in Groen</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-lowest": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "error-container": "#ffdad6",
+                        "tertiary-fixed": "#eee1cd",
+                        "tertiary-container": "#584f40",
+                        "on-tertiary-fixed-variant": "#4e4637",
+                        "background": "#fafaf5",
+                        "surface-container-high": "#e8e8e3",
+                        "surface-container-low": "#f4f4ef",
+                        "on-secondary-fixed": "#141f00",
+                        "secondary": "#4a6800",
+                        "primary-fixed-dim": "#a1d494",
+                        "tertiary": "#40382b",
+                        "on-surface": "#1a1c19",
+                        "inverse-on-surface": "#f1f1ec",
+                        "inverse-surface": "#2f312e",
+                        "secondary-fixed-dim": "#a7d64a",
+                        "surface-bright": "#fafaf5",
+                        "error": "#ba1a1a",
+                        "surface": "#fafaf5",
+                        "on-secondary-fixed-variant": "#364e00",
+                        "primary": "#154212",
+                        "on-primary-container": "#9dd090",
+                        "on-primary": "#ffffff",
+                        "on-primary-fixed": "#002201",
+                        "on-tertiary-container": "#cec1ae",
+                        "tertiary-fixed-dim": "#d2c5b2",
+                        "secondary-container": "#c2f363",
+                        "secondary-fixed": "#c2f363",
+                        "on-tertiary": "#ffffff",
+                        "surface-container": "#eeeee9",
+                        "outline": "#72796e",
+                        "on-surface-variant": "#42493e",
+                        "primary-fixed": "#bcf0ae",
+                        "surface-tint": "#3b6934",
+                        "on-tertiary-fixed": "#211b0f",
+                        "primary-container": "#2d5a27",
+                        "surface-dim": "#dadad5",
+                        "outline-variant": "#c2c9bb",
+                        "on-primary-fixed-variant": "#23501e",
+                        "on-error": "#ffffff",
+                        "on-background": "#1a1c19",
+                        "surface-container-highest": "#e3e3de",
+                        "inverse-primary": "#a1d494",
+                        "on-secondary-container": "#4e6e00",
+                        "on-secondary": "#ffffff",
+                        "surface-variant": "#e3e3de"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Plus Jakarta Sans"],
+                        "body": ["Manrope"],
+                        "label": ["Manrope"]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        body { font-family: 'Manrope', sans-serif; }
+        h1, h2, h3 { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        .bg-glass {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .editorial-shadow {
+            box-shadow: 0px 12px 32px rgba(21, 66, 18, 0.06);
+        }
+        .bg-editorial-gradient {
+            background: linear-gradient(135deg, #154212 0%, #2d5a27 100%);
+        }
+        .hidden { display: none; }
+        .active-nav { color: #154212 !important; border-bottom: 2px solid #154212; padding-bottom: 4px; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface">
+
+    <!-- Top Navigation -->
+    <nav class="fixed top-0 w-full z-50 bg-stone-50/80 backdrop-blur-md shadow-[0px_12px_32px_rgba(21,66,18,0.06)] no-border">
+        <div class="flex justify-between items-center px-6 py-4 max-w-7xl mx-auto">
+            <a href="#home" class="text-xl font-bold tracking-tighter text-emerald-900 font-headline">
+                Hoveniersbedrijf Jonkers
+            </a>
+            <!-- Desktop Nav Links -->
+            <div class="hidden md:flex items-center gap-8 font-headline font-medium text-sm tracking-tight">
+                <a class="nav-link text-stone-600 hover:text-emerald-800 transition-all duration-300" href="#home" id="nav-home">Home</a>
+                <a class="nav-link text-stone-600 hover:text-emerald-800 transition-all duration-300" href="#diensten" id="nav-diensten">Diensten</a>
+                <a class="nav-link text-stone-600 hover:text-emerald-800 transition-all duration-300" href="#over-ons" id="nav-over-ons">Over ons</a>
+                <a class="nav-link text-stone-600 hover:text-emerald-800 transition-all duration-300" href="#projecten" id="nav-projecten">Projecten</a>
+                <a class="nav-link text-stone-600 hover:text-emerald-800 transition-all duration-300" href="#contact" id="nav-contact">Contact</a>
+            </div>
+            <div class="flex items-center gap-4">
+                <a href="#contact" class="bg-primary text-on-primary font-body font-bold px-8 py-3 rounded-full hover:bg-primary-container transition-all scale-95 active:scale-90 hidden md:block text-center">
+                    Offerte aanvragen
+                </a>
+                <button class="md:hidden text-primary" onclick="toggleMobileMenu()">
+                    <span class="material-symbols-outlined">menu</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Content Container -->
+    <div id="page-content">
+        
+        <!-- HOME PAGE -->
+        <div id="home" class="page-section">
+            <header class="relative min-h-[921px] flex items-center pt-20 overflow-hidden">
+                <div class="absolute inset-0 z-0">
+                    <img alt="Luxury garden" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC0wesyU8DJGa922qVMN4GzHyVuRlKLwiF8UJtMVetp2HYnOgLqk-UaZJUI0xE1XcD5C5X6wblW3wMka5HjlJ9UTtdN7XY1wU-lF3lb25eIhvkkJuO-SkY0cCthF8Pbv5560XRlzkEgCn0kEyHglUnQC4eqY5DBHrE0SQtcdLfZQlZBIH9qFWhYrGitXUyWW78VHIMHcUMuug0paatQyU_rzhXoQT9eBtpb9OJN35_dPODQjBCqW6tpUhSNPQADGb9QtgOOBA9fp-E" referrerPolicy="no-referrer"/>
+                    <div class="absolute inset-0 bg-gradient-to-r from-primary/60 to-transparent"></div>
+                </div>
+                <div class="relative z-10 max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12">
+                    <div class="bg-glass bg-white/10 p-8 md:p-12 rounded-lg border border-white/10">
+                        <h1 class="text-4xl md:text-6xl font-extrabold text-white leading-tight tracking-tighter mb-6">
+                            Uw tuin, perfect aangelegd en onderhouden
+                        </h1>
+                        <p class="text-lg md:text-xl text-white/90 font-body mb-10 max-w-lg">
+                            Ontwerp, aanleg en onderhoud door ervaren hoveniers uit Rossum. Wij creëren de buitenruimte waar u altijd van gedroomd heeft.
+                        </p>
+                        <div class="flex flex-col sm:flex-row gap-4">
+                            <a href="#contact" class="bg-primary text-on-primary font-bold px-10 py-4 rounded-full shadow-lg hover:bg-primary-container transition-all text-center">
+                                Offerte aanvragen
+                            </a>
+                            <a href="tel:0418512035" class="bg-surface-container-lowest/20 backdrop-blur text-white font-bold px-10 py-4 rounded-full border border-white/30 hover:bg-white/20 transition-all text-center">
+                                Bel direct
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <section class="py-24 px-6 max-w-7xl mx-auto">
+                <div class="grid md:grid-cols-2 gap-16 items-center">
+                    <div class="relative">
+                        <div class="absolute -top-4 -left-4 w-24 h-24 bg-secondary-container rounded-full z-0 opacity-50"></div>
+                        <img alt="Expert gardener" class="relative z-10 w-full aspect-square object-cover rounded-lg shadow-xl" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJl7I2WhxczjK9BcLtTa1XGIyIYzkdc90qVgjJtiM2lTpLa0lEx8oEIhAk_1levsIvP4mfw4YO7unYKoOFxRcFd2gFIVQ0YUTbDn6XMYZK49dPMenKQfed5oCM53yejRxT7pNG13jouwLexbzTjkDoX5htUlAo-FjyEXrtZ_E7QagozZMOtqb0mrDpj4cXy3Gbh4JburxShIFbt4gFyYGAKT8nra9XPOHB0TpZRHx16bncuWwzT7ygzw7RfBqHSUWudvYvma5YdDI" referrerPolicy="no-referrer"/>
+                    </div>
+                    <div>
+                        <span class="text-secondary font-bold tracking-widest uppercase text-xs mb-4 block">Vakmanschap sinds 1994</span>
+                        <h2 class="text-3xl md:text-5xl font-extrabold text-primary mb-8 leading-tight">
+                            30+ jaar ervaring in het creëren van groene meesterwerken
+                        </h2>
+                        <p class="text-lg text-on-surface-variant leading-relaxed mb-8">
+                            Hoveniersbedrijf Jonkers staat voor passie, precisie en puur natuur. Of het nu gaat om een moderne stadstuin of een landelijk landgoed, ons team in Rossum combineert decennia aan kennis met innovatieve technieken.
+                        </p>
+                        <div class="grid grid-cols-2 gap-6">
+                            <div class="bg-surface-container-low p-6 rounded-lg">
+                                <div class="text-primary font-bold text-3xl mb-1">30+</div>
+                                <div class="text-on-surface-variant text-sm font-medium">Jaar Ervaring</div>
+                            </div>
+                            <div class="bg-surface-container-low p-6 rounded-lg">
+                                <div class="text-primary font-bold text-3xl mb-1">500+</div>
+                                <div class="text-on-surface-variant text-sm font-medium">Tuinen Aangelegd</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="py-24 bg-surface-container-low px-6">
+                <div class="max-w-7xl mx-auto">
+                    <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
+                        <div class="max-w-2xl">
+                            <h2 class="text-3xl md:text-5xl font-extrabold text-primary mb-4">Onze Diensten</h2>
+                            <p class="text-on-surface-variant">Van het eerste schetsontwerp tot het periodieke snoeiwerk: wij verzorgen de complete levenscyclus van uw tuin.</p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+                        <div class="md:col-span-8 group relative overflow-hidden rounded-lg h-[400px]">
+                            <img alt="Tuinontwerp" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDx3Awanrgdw7dhsyrs1RjJvVFC7tpvLHt2xCy-nJSqEMlxStfkLtul9Ri-9z3bvT0aX-_UDlRlEE3EojVnhAPbV5FbvUaSMJdRyWneMwKn_7vWTCT8AKkvG_yNVta_LTc6s6RtqNfn3QIJh5MyRXPtUXMBYdyZC4IF1t3d3V7Q4NnNKOz7ZGXYTZ2Koaeca6s1LQDMXNCGb8rjF-ypUaWcMBme7ln3PMjZv-KQs-wTuOuqrZ4UMTD-foVd7q_pnasDQw76SXUL9SA" referrerPolicy="no-referrer"/>
+                            <div class="absolute inset-0 bg-gradient-to-t from-primary/80 via-primary/20 to-transparent"></div>
+                            <div class="absolute bottom-0 left-0 p-8">
+                                <span class="material-symbols-outlined text-secondary-container mb-4 text-4xl">architecture</span>
+                                <h3 class="text-2xl font-bold text-white mb-2">Tuinontwerp</h3>
+                                <p class="text-white/80 max-w-md">Een uniek plan dat past bij uw levensstijl en de architectuur van uw woning.</p>
+                            </div>
+                        </div>
+                        <div class="md:col-span-4 group relative overflow-hidden rounded-lg h-[400px]">
+                            <img alt="Tuinaanleg" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDH--3DhwsTBlNue7laPND92qy0HcZAgVniJOt-z4EjGW3yej09lVfLIl3Z2plX1xDw3Ps6V0nZZHBq-UvPpr05yPXxA57s7x8syQJ0dp3sOUl1LUUfdrRG38Mh9opt1-OB--xtCM06aFd0_zX4TRHNUWLww6bnlQsiClzVSpDAQgSNkRxGTRPULq2AoQZSdSUHzQusFs76m53Y1O2yvUUtI_lNMgCsr-8d5WXDFfUX2beKCgdeRewdZJOLgtPvEaXLOOfz8A3w8t4" referrerPolicy="no-referrer"/>
+                            <div class="absolute inset-0 bg-gradient-to-t from-primary/80 via-primary/20 to-transparent"></div>
+                            <div class="absolute bottom-0 left-0 p-8">
+                                <span class="material-symbols-outlined text-secondary-container mb-4 text-4xl">construction</span>
+                                <h3 class="text-2xl font-bold text-white mb-2">Tuinaanleg</h3>
+                                <p class="text-white/80">Realisatie van uw droomtuin met hoogwaardige materialen.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- DIENSTEN PAGE -->
+        <div id="diensten" class="page-section hidden">
+            <main class="pt-24 pb-20">
+                <section class="max-w-7xl mx-auto px-6 py-12 md:py-20 text-center">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-secondary-container text-on-secondary-container text-xs font-bold uppercase tracking-widest mb-6">
+                        <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">bolt</span>
+                        Binnen 24 uur reactie
+                    </div>
+                    <h1 class="font-headline text-5xl md:text-7xl font-extrabold tracking-tighter text-primary mb-6 max-w-4xl mx-auto leading-[1.1]">
+                        Vakmanschap dat <span class="text-secondary italic">leeft</span>.
+                    </h1>
+                    <p class="text-lg text-on-surface-variant max-w-2xl mx-auto leading-relaxed">
+                        Van het eerste ontwerp tot het structurele onderhoud: wij creëren buitenruimtes die naadloos aansluiten bij uw levensstijl en de architectuur van uw woning.
+                    </p>
+                </section>
+
+                <div class="max-w-7xl mx-auto px-6 space-y-32">
+                    <!-- Tuinontwerp -->
+                    <section class="relative grid grid-cols-1 md:grid-cols-12 gap-8 items-center" id="tuinontwerp-detail">
+                        <div class="md:col-span-7 relative">
+                            <img class="w-full aspect-[4/3] object-cover rounded-lg" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA9vf2vMNJ9y9uYd1dv3Rtp1nwnF6MKWry1b6hrWOZWAmvf57kDp2ZgYCIkKuISbRBDhGKBqlcERAAxUHPISaLNdRG7q8zyZ-FwC7AaCV1hwPjAECRAE2GaQgF_PgmoBgvaqRJIMuWdVnRfYuO8k1RP8EviatsfkyVA3tIossQU3WOMFeJxbka6gwSyMzVUce7rfnGKbAld9Xyy7--gVMbGdF0W1XfxLzUgCiXWD6lO6yGx1Vs7x6fVBpG2o_U40lEKpOoqiNvLKIE" referrerPolicy="no-referrer"/>
+                        </div>
+                        <div class="md:col-span-5 md:-ml-20 z-10">
+                            <div class="bg-surface-container-lowest p-8 md:p-12 rounded-lg editorial-shadow">
+                                <span class="text-secondary font-bold tracking-widest text-xs uppercase mb-4 block">Creatie & Visie</span>
+                                <h2 class="font-headline text-3xl md:text-4xl font-bold text-primary mb-6">Tuinontwerp</h2>
+                                <p class="text-on-surface-variant mb-8 leading-relaxed">
+                                    Een droomtuin begint bij een sterk fundament. Wij vertalen uw wensen naar een uniek, architectonisch ontwerp waarbij balans en biodiversiteit centraal staan.
+                                </p>
+                                <a href="#contact" class="bg-primary text-on-primary px-8 py-4 rounded-full font-bold hover:bg-primary-container transition-all inline-block">Meer informatie</a>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Tuinaanleg -->
+                    <section class="relative grid grid-cols-1 md:grid-cols-12 gap-8 items-center" id="tuinaanleg-detail">
+                        <div class="md:col-span-5 order-2 md:order-1 z-10 md:-mr-20">
+                            <div class="bg-surface-container-lowest p-8 md:p-12 rounded-lg editorial-shadow">
+                                <span class="text-secondary font-bold tracking-widest text-xs uppercase mb-4 block">Realisatie</span>
+                                <h2 class="font-headline text-3xl md:text-4xl font-bold text-primary mb-6">Tuinaanleg</h2>
+                                <p class="text-on-surface-variant mb-8 leading-relaxed">
+                                    Van grondwerk tot beplanting en bestrating. Onze vakmensen realiseren uw buitenverblijf met oog voor detail en hoogwaardige materialen.
+                                </p>
+                                <a href="#contact" class="bg-surface-container-highest text-primary px-8 py-4 rounded-xl font-bold hover:bg-surface-container-high transition-all inline-block">Offerte aanvragen</a>
+                            </div>
+                        </div>
+                        <div class="md:col-span-7 order-1 md:order-2">
+                            <img class="w-full aspect-[4/3] object-cover rounded-lg" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAX02fy1LamufHnq8vwxCUSU9cZXGEw-t42vUZEtUXmnob7w42V5yAxnaPanij3hk597rtU6rfYFGPGnU10Yj9S-etIcqEdnRYvl9jK7wzIR7Iv0nhmrwAX1BDFlSP976ssl1sgR3RdT_zvo1cxmnH2iopwyccAjzZ4y_KFPaoEN2lymLhRDN0-B6J--ElnogkKEgCDS_MBhCXzThSti0oOZu56FBi62mPC6YuIDKg6QicMWsL2kovLd3Z2zPtumfO39ZX5VRiajHo" referrerPolicy="no-referrer"/>
+                        </div>
+                    </section>
+                </div>
+            </main>
+        </div>
+
+        <!-- OVER ONS PAGE -->
+        <div id="over-ons" class="page-section hidden">
+            <main class="pt-24">
+                <section class="relative px-6 py-20 md:py-32 overflow-hidden">
+                    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                        <div class="lg:col-span-7 z-10">
+                            <span class="inline-block px-4 py-1.5 mb-6 rounded-full bg-secondary-container text-on-secondary-container text-xs font-bold uppercase tracking-widest font-label">
+                                Al 30 jaar een begrip
+                            </span>
+                            <h1 class="text-5xl md:text-7xl font-headline font-extrabold text-primary leading-[1.1] tracking-tight mb-8">
+                                Vakmanschap met een <br class="hidden md:block"/>persoonlijk karakter
+                            </h1>
+                            <p class="text-lg md:text-xl text-on-surface-variant max-w-xl leading-relaxed mb-10">
+                                Bij Hoveniersbedrijf Jonkers draait het niet alleen om groen, maar om de mensen die erin leven. Wij combineren dertig jaar ervaring met de persoonlijke aandacht die uw buitenruimte verdient.
+                            </p>
+                        </div>
+                        <div class="lg:col-span-5 relative">
+                            <div class="aspect-[4/5] rounded-xl overflow-hidden shadow-ambient rotate-2 hover:rotate-0 transition-transform duration-700">
+                                <img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDT52mhNmKa-QNfidqNJODmeR4A4gyty0r-S9MBrO_e-bm1mM3-JtlOEUviwCV4-dRjWh8sMItisuFnqWvhkRjEWy5aVuw3Y4nU8yuitNdVqd_bk8oMlBp44PvadIVIEDWWSkCvybr5DQjJTaDSXGNgWsSh5gw_4sdo67fu7iYpmmhnL3fUfM5BQcdfFDhn3imZoDNA7_VnuMHPoaAfn7dA4I5Mc7i38OrlejfNaux8JAj8AumilTo17e1-260oEjxDBo3o2Rk948E" referrerPolicy="no-referrer"/>
+                            </div>
+                            <div class="absolute -bottom-6 -left-6 md:-left-12 bg-surface-container-lowest p-8 rounded-lg shadow-ambient max-w-[280px]">
+                                <span class="block text-4xl font-headline font-extrabold text-secondary mb-1">30+</span>
+                                <span class="block text-sm font-bold text-on-surface-variant uppercase tracking-wider">Jaar ervaring in Rossum en omgeving</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="bg-surface-container-low py-24 px-6">
+                    <div class="max-w-7xl mx-auto">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-start">
+                            <div class="space-y-8">
+                                <h2 class="text-3xl md:text-4xl font-headline font-bold text-primary">Het verhaal achter de groene vingers</h2>
+                                <div class="space-y-6 text-on-surface-variant text-lg leading-relaxed">
+                                    <p>
+                                        Arno Jonkers startte het bedrijf vanuit een passie voor de natuur en een scherp oog voor detail. Wat begon als een eenmanszaak in de regio Rossum, is onder zijn leiding uitgegroeid tot een volwaardig hoveniersbedrijf dat bekend staat om zijn vakmanschap en betrouwbaarheid.
+                                    </p>
+                                    <p>
+                                        "Een tuin is meer dan een verzameling planten; het is een verlengstuk van je woning en je persoonlijkheid," aldus Arno. Deze filosofie vormt de kern van alles wat we doen.
+                                    </p>
+                                </div>
+                                <div class="pt-4">
+                                    <div class="flex items-center gap-4">
+                                        <div class="w-16 h-16 rounded-full overflow-hidden border-2 border-primary-fixed">
+                                            <img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA36rD9Zfdhpvy8wXwCuiJ1XLOMMALrpP964-hu_MOrEmc5maYHLGWHvBUgq5sFEkSfWBGa0gGFUNdpc1koFG8I1245Y3KmL5Tvc4cohqXGpdIa6WVPTOOz3Bsd-ZJJudCVgij69Y_BvhWWlOJ-3_jp91OhhDH2SdDUEQzIwkPcX9l_FEvroTTgQMIAyetcYs31mKNP558Nz9fHogPAo8C2xx35PJzjnIsym3X2gJtE2KRjomF4IemGni87bLs-fdT71gP9gKRWwSE" referrerPolicy="no-referrer"/>
+                                        </div>
+                                        <div>
+                                            <p class="font-headline font-bold text-primary">Arno Jonkers</p>
+                                            <p class="text-sm text-on-surface-variant">Oprichter & Hoofd Hovenier</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+
+        <!-- PROJECTEN PAGE -->
+        <div id="projecten" class="page-section hidden">
+            <main class="pt-24 pb-20 md:pb-32">
+                <header class="max-w-7xl mx-auto px-6 mb-16 mt-12">
+                    <div class="flex flex-col md:flex-row md:items-end justify-between gap-8">
+                        <div class="max-w-2xl">
+                            <span class="text-secondary font-bold tracking-widest text-xs uppercase mb-4 block">Onze Portfolio</span>
+                            <h1 class="text-5xl md:text-7xl font-bold tracking-tight text-primary leading-tight mb-6">Vakmanschap in elke vierkante meter.</h1>
+                            <p class="text-lg text-on-surface-variant max-w-xl">Ontdek hoe wij buitenruimtes transformeren tot levende kunstwerken.</p>
+                        </div>
+                    </div>
+                </header>
+
+                <section class="max-w-7xl mx-auto px-6 space-y-32">
+                    <article class="relative">
+                        <div class="grid grid-cols-1 md:grid-cols-12 items-center gap-0 md:gap-12">
+                            <div class="md:col-span-8 relative group overflow-hidden rounded-lg">
+                                <img class="w-full aspect-[16/10] object-cover transition-transform duration-700 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDrgekD85tf6QmYvcREbDzbyDjQZR9AOAA73ngVVLgPY_hqH4H4q99CAS3dVfJPgim02aA1GUoD84rxM3_lTEzdeOnRzNgeYINOUE54CSuJexQH7u2cBrF1VSFWJCpDT36VZJ8cMlMi_cFEtDaiJGbAYVlp0cM9jiCT_hMLWGW2sEvvEUwYTD4ywVOyDZs5x3s6WTrRtG-VKo3QXnO1_MPTzBiXBovJR4ACwN--cmyBMORRiNG0y6VxySZ-Zfm5oYA3om-IDoLhrwM" referrerPolicy="no-referrer"/>
+                            </div>
+                            <div class="md:col-span-5 md:-ml-24 z-10 mt-[-2rem] md:mt-0 px-6">
+                                <div class="bg-surface-container-lowest p-8 md:p-12 editorial-shadow rounded-lg">
+                                    <h3 class="text-3xl font-bold text-primary mb-4">De Minimalistische Oase</h3>
+                                    <p class="text-on-surface-variant text-sm leading-relaxed">Een compacte stadstuin die zowel privacy moest bieden als een gevoel van ruimte en moderniteit.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                </section>
+            </main>
+        </div>
+
+        <!-- CONTACT PAGE -->
+        <div id="contact" class="page-section hidden">
+            <main class="pt-32 pb-24 px-6 max-w-7xl mx-auto">
+                <header class="mb-20 max-w-2xl">
+                    <span class="text-secondary font-bold tracking-widest text-[10px] uppercase block mb-4">Neem contact op</span>
+                    <h1 class="font-headline font-extrabold text-5xl md:text-6xl text-primary tracking-tight mb-6 leading-[1.1]">
+                        Samen maken we uw <span class="text-secondary">droomtuin</span> werkelijkheid.
+                    </h1>
+                </header>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    <div class="lg:col-span-5 space-y-8">
+                        <div class="bg-surface-container-low rounded-lg p-8 space-y-12">
+                            <div>
+                                <h3 class="text-primary font-headline font-bold text-xl mb-6">Contactgegevens</h3>
+                                <div class="space-y-6">
+                                    <div class="flex items-start gap-4">
+                                        <div class="bg-secondary/10 p-3 rounded-full">
+                                            <span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">call</span>
+                                        </div>
+                                        <div>
+                                            <p class="text-xs font-bold uppercase tracking-widest text-on-surface-variant mb-1">Telefoonnummer</p>
+                                            <a class="text-2xl font-headline font-bold text-primary hover:text-secondary transition-colors" href="tel:0418512035">0418 512 035</a>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start gap-4">
+                                        <div class="bg-secondary/10 p-3 rounded-full">
+                                            <span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">location_on</span>
+                                        </div>
+                                        <div>
+                                            <p class="text-xs font-bold uppercase tracking-widest text-on-surface-variant mb-1">Onze Locatie</p>
+                                            <p class="text-lg text-on-surface font-medium leading-tight">Burgemeester van Randwijckstraat 86B,<br/>5328 AT Rossum</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-7">
+                        <div class="bg-surface-container-lowest p-8 md:p-12 rounded-lg shadow-[0px_12px_32px_rgba(21,66,18,0.06)]">
+                            <h2 class="font-headline font-bold text-3xl text-primary mb-2">Vraag vrijblijvend een offerte aan</h2>
+                            <form class="space-y-8 mt-8">
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                    <div class="space-y-2">
+                                        <label class="text-sm font-bold text-on-surface ml-1">Volledige Naam</label>
+                                        <input class="w-full bg-surface-container-high border-none rounded-sm px-4 py-4 focus:ring-2 focus:ring-primary/20 focus:bg-white transition-all outline-none" placeholder="Jan Jansen" type="text"/>
+                                    </div>
+                                    <div class="space-y-2">
+                                        <label class="text-sm font-bold text-on-surface ml-1">Telefoonnummer</label>
+                                        <input class="w-full bg-surface-container-high border-none rounded-sm px-4 py-4 focus:ring-2 focus:ring-primary/20 focus:bg-white transition-all outline-none" placeholder="06 12345678" type="tel"/>
+                                    </div>
+                                </div>
+                                <div class="space-y-2">
+                                    <label class="text-sm font-bold text-on-surface ml-1">Wat kunnen we voor u betekenen?</label>
+                                    <textarea class="w-full bg-surface-container-high border-none rounded-sm px-4 py-4 focus:ring-2 focus:ring-primary/20 focus:bg-white transition-all outline-none" placeholder="Omschrijf kort uw project..." rows="4"></textarea>
+                                </div>
+                                <button class="bg-primary text-on-primary px-10 py-5 rounded-full font-bold text-lg hover:bg-primary-container transition-all flex items-center gap-3 active:scale-95" type="button">
+                                    Verzend Aanvraag
+                                    <span class="material-symbols-outlined">arrow_forward</span>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-stone-100 py-16 px-8">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-12 max-w-7xl mx-auto">
+            <div>
+                <span class="text-lg font-bold font-headline text-emerald-950 mb-6 block">Hoveniersbedrijf Jonkers</span>
+                <p class="text-stone-500 text-sm leading-relaxed">
+                    Gespecialiseerd in het ontwerpen, aanleggen en onderhouden van exclusieve tuinen in de regio Bommelerwaard.
+                </p>
+            </div>
+            <div>
+                <h4 class="font-bold text-primary mb-4">Contact</h4>
+                <ul class="space-y-3 text-sm text-stone-500">
+                    <li class="flex items-center gap-2"><span class="material-symbols-outlined text-sm">call</span> 0418 512 035</li>
+                    <li class="flex items-center gap-2"><span class="material-symbols-outlined text-sm">location_on</span> Rossum, Nederland</li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold text-primary mb-4">Informatie</h4>
+                <ul class="space-y-3 text-sm">
+                    <li><a class="text-stone-500 hover:text-emerald-600 transition-colors" href="#">Privacy Policy</a></li>
+                    <li><a class="text-stone-500 hover:text-emerald-600 transition-colors" href="#">Algemene Voorwaarden</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto mt-16 pt-8 border-t border-stone-200 text-center">
+            <p class="text-stone-400 text-xs">© 2024 Hoveniersbedrijf Jonkers. Vakmanschap in groen.</p>
+        </div>
+    </footer>
+
+    <!-- Bottom Navigation (Mobile Only) -->
+    <nav class="fixed bottom-0 w-full z-50 rounded-t-3xl sm:hidden bg-stone-50/90 backdrop-blur-lg shadow-[0px_-8px_24px_rgba(21,66,18,0.08)]">
+        <div class="flex justify-around items-center h-20 px-4 pb-safe text-[10px] font-bold uppercase tracking-widest text-emerald-800">
+            <a href="#home" class="flex flex-col items-center justify-center text-stone-500">
+                <span class="material-symbols-outlined">home</span>
+                <span>Home</span>
+            </a>
+            <a href="tel:0418512035" class="flex flex-col items-center justify-center text-stone-500">
+                <span class="material-symbols-outlined">call</span>
+                <span>Bel</span>
+            </a>
+            <a href="#contact" class="flex flex-col items-center justify-center bg-emerald-100 text-emerald-900 rounded-full px-5 py-2">
+                <span class="material-symbols-outlined">edit_note</span>
+                <span>Offerte</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu" class="fixed inset-0 z-[60] bg-surface hidden flex-col p-8">
+        <div class="flex justify-end mb-8">
+            <button onclick="toggleMobileMenu()" class="text-primary">
+                <span class="material-symbols-outlined text-4xl">close</span>
+            </button>
+        </div>
+        <div class="flex flex-col gap-8 text-2xl font-headline font-bold text-primary">
+            <a href="#home" onclick="toggleMobileMenu()">Home</a>
+            <a href="#diensten" onclick="toggleMobileMenu()">Diensten</a>
+            <a href="#over-ons" onclick="toggleMobileMenu()">Over ons</a>
+            <a href="#projecten" onclick="toggleMobileMenu()">Projecten</a>
+            <a href="#contact" onclick="toggleMobileMenu()">Contact</a>
+        </div>
+    </div>
+
+    <script>
+        function showPage(pageId) {
+            const pages = ['home', 'diensten', 'over-ons', 'projecten', 'contact'];
+            pages.forEach(p => {
+                const el = document.getElementById(p);
+                if (el) el.classList.add('hidden');
+                
+                const navLink = document.getElementById('nav-' + p);
+                if (navLink) navLink.classList.remove('active-nav');
+            });
+            
+            const activePage = document.getElementById(pageId) || document.getElementById('home');
+            if (activePage) activePage.classList.remove('hidden');
+            
+            const activeNavLink = document.getElementById('nav-' + pageId);
+            if (activeNavLink) activeNavLink.classList.add('active-nav');
+            
+            window.scrollTo(0, 0);
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+            menu.classList.toggle('flex');
+        }
+
+        window.addEventListener('hashchange', () => {
+            const hash = window.location.hash.replace('#', '') || 'home';
+            showPage(hash);
+        });
+
+        // Initial load
+        const initialHash = window.location.hash.replace('#', '') || 'home';
+        showPage(initialHash);
+    </script>
+</body>
+</html>
